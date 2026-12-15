@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Roosad Käärid 2027</title>
   <meta name="keywords" content="Fashion, Roosa, moekonkurss, Käärid, Eesti, Mood, Show, Disainer, Trend, Kool, Rocca al Mare, Fotograafia, Models, Modellid, Collections, Kollektsioonid, Noored">
-  <meta name="description" content="Roosad Käärid 2027 coming soon. Koostöösoovide korral kirjuta meile.">
+  <meta name="description" content="Roosad Käärid 2027. Osta pilet! Koostöösoovide korral kirjuta meile.">
   <link rel="icon" href="veits pixeldatud.jpg">
   <link href="./Roosad käärid 2025_files/css" rel="stylesheet">
   <style>
@@ -61,56 +61,6 @@
       aspect-ratio: 1;
       background: transparent url("roosad-logo-transparent.png") center / contain no-repeat;
       pointer-events: none;
-    }
-
-    .glitch-intro {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      background: rgba(0, 0, 0, 0.94);
-      pointer-events: none;
-      animation: glitch-intro-exit 450ms ease-out forwards;
-    }
-
-    .glitch-intro span {
-      font-family: "Raleway", Arial, sans-serif;
-      font-size: 160px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: 0;
-      color: var(--pink);
-      text-shadow: -5px 0 #ffffff, 5px 0 #00e5cc;
-      animation: glitch-intro-shift 450ms steps(1, end) forwards;
-    }
-
-    @keyframes glitch-intro-shift {
-      0%, 45% { transform: translateX(-4px) skewX(-5deg); }
-      20%, 65% { transform: translateX(4px) skewX(5deg); }
-      85%, 100% { transform: none; }
-    }
-
-    @keyframes glitch-intro-exit {
-      0%, 75% { opacity: 1; visibility: visible; }
-      100% { opacity: 0; visibility: hidden; }
-    }
-
-    @media (max-width: 1000px) {
-      .glitch-intro span { font-size: 100px; }
-    }
-
-    @media (max-width: 640px) {
-      .glitch-intro span { font-size: 64px; }
-    }
-
-    @media (max-width: 320px) {
-      .glitch-intro span { font-size: 48px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .glitch-intro { display: none; }
     }
 
     .page {
@@ -187,7 +137,7 @@
 
     .contact-sections {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
       width: min(100%, 720px);
       margin: clamp(22px, 6vh, 48px) auto 0;
       align-items: stretch;
@@ -263,6 +213,10 @@
       outline: none;
     }
 
+    .ticket-button {
+      margin-top: clamp(24px, 4vw, 40px);
+    }
+
     @media (max-width: 640px) {
       .page {
         padding: 118px 22px 34px;
@@ -308,7 +262,6 @@
   </style>
 </head>
 <body>
-  <div class="glitch-intro" aria-hidden="true"><span>GLITCH</span></div>
   <video class="video-background" autoplay muted loop playsinline aria-hidden="true">
     <source src="tasustavideo.mp4" type="video/mp4">
   </video>
@@ -316,22 +269,21 @@
   <div class="brand-logo" aria-hidden="true"></div>
 
   <main class="page">
-    <h1 class="coming-soon">
-      <span class="event-name">Roosad Käärid</span>
-      <span class="event-year">2027</span>
-      <span class="soon">coming soon</span>
-    </h1>
+    <div class="hero">
+      <h1 class="coming-soon">
+        <span class="event-name">Roosad Käärid</span>
+        <span class="event-year">2027</span>
+        <span class="soon">"GLITCH"</span>
+      </h1>
+      <a class="email-button ticket-button" href="https://fienta.com/et/roosad-kaarid-2027?utm_source=homepage&amp;utm_medium=website">Osta pilet</a>
+    </div>
 
     <div class="contact-sections">
       <section class="contact" aria-label="Koostöö kontakt">
         <p>Koostöösoovide korral kirjutage meile:<br><a class="email-link" href="mailto:roosadkaarid@gmail.com">roosadkaarid@gmail.com</a></p>
         <a class="email-button" href="mailto:roosadkaarid@gmail.com">Kirjuta meile</a>
       </section>
-      <div class="contact-divider" aria-hidden="true"></div>
-      <section class="contact designer-registration" aria-label="Disaineriks registreerimine">
-        <p>Tule meile disaineriks!</p>
-        <a class="email-button" href="https://forms.gle/7vBNgaJhNKVxMTiz8" target="_blank" rel="noopener noreferrer">Registreeri</a>
-      </section>
+
     </div>
   </main>
   <script>
