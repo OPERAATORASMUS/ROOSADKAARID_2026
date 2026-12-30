@@ -1,0 +1,46 @@
+.theme-title__word { position: relative; display: inline-block; white-space: nowrap; }
+.theme-title__word::before, .theme-title__word::after,
+.glitch-reveal::before, .glitch-reveal::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+}
+.theme-title__word::before { content: attr(data-glitch-text) / ''; color: var(--pink); }
+.theme-title__word::after { content: attr(data-text) / ''; color: #426bff; }
+.theme-title__word.is-glitching::before { opacity: 1; animation: glitch-channel-a 740ms steps(1, end) both; }
+.theme-title__word.is-glitching::after { opacity: 1; animation: glitch-channel-b 740ms steps(1, end) both; }
+
+.glitch-reveal { position: relative; }
+.glitch-reveal::before, .glitch-reveal::after { content: attr(data-glitch-copy) / ''; }
+.glitch-reveal::before { color: var(--pink); }
+.glitch-reveal::after { color: #426bff; }
+.glitch-reveal.is-revealing::before { opacity: 1; animation: glitch-channel-a 760ms steps(1, end) both; }
+.glitch-reveal.is-revealing::after { opacity: 1; animation: glitch-channel-b 760ms steps(1, end) both; }
+.theme-statement::before, .theme-statement::after { font: 400 var(--statement-display-size, 72px) / 1.04 'Redaction', Georgia, serif; }
+
+/* Only displaced slices animate; the original letters never flash on and off. */
+@keyframes glitch-channel-a {
+  0%, 100% { clip-path: inset(14% 0 68% 0); transform: translateX(5px); }
+  22% { clip-path: inset(52% 0 23% 0); transform: translateX(-8px); }
+  44% { clip-path: inset(28% 0 55% 0); transform: translate(9px, 1px); }
+  66% { clip-path: inset(70% 0 12% 0); transform: translateX(-5px); }
+  85% { clip-path: inset(35% 0 48% 0); transform: translateX(3px); }
+}
+@keyframes glitch-channel-b {
+  0%, 100% { clip-path: inset(56% 0 25% 0); transform: translateX(-5px); }
+  22% { clip-path: inset(18% 0 66% 0); transform: translateX(6px); }
+  44% { clip-path: inset(73% 0 9% 0); transform: translate(-7px, -1px); }
+  66% { clip-path: inset(36% 0 46% 0); transform: translateX(5px); }
+  85% { clip-path: inset(60% 0 21% 0); transform: translateX(-3px); }
+}
+
+[data-effects='off'] .theme-title__word::before,
+[data-effects='off'] .theme-title__word::after,
+[data-effects='off'] .glitch-reveal::before,
+[data-effects='off'] .glitch-reveal::after { animation: none !important; opacity: 0 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-title__word::before, .theme-title__word::after,
+  .glitch-reveal::before, .glitch-reveal::after { animation: none !important; opacity: 0 !important; }
+}

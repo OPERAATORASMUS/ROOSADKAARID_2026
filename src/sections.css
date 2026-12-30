@@ -1,0 +1,284 @@
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+html:has([data-effects='off']) { scroll-behavior: auto; }
+.section { position: relative; scroll-margin-top: 76px; }
+.chapter-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  min-height: 66px;
+  padding: 10px 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  background: #100d12;
+}
+.chapter-nav__brand { font: 400 28px / 1 'Redaction', Georgia, serif; color: var(--pink); }
+.chapter-nav__brand .wordmark__sign { font-size: 28px; gap: 3px; }
+.chapter-nav__brand .wordmark__sign img { width: 34px; height: 24px; }
+.chapter-nav__links { display: flex; gap: 38px; align-items: center; }
+.chapter-nav__links a { padding-block: 12px; font-size: 12px; text-underline-offset: 7px; }
+.chapter-nav__links a:hover, .chapter-nav__links a[aria-current] { color: var(--pink); text-decoration: underline; }
+.section-eyebrow { display: flex; justify-content: space-between; gap: 20px; font-size: 12px; text-transform: uppercase; }
+
+.theme-section { padding: 72px 40px 130px; overflow: clip; }
+.theme-title { margin: 40px 0 56px; font: 400 178px / 0.9 'Redaction', Georgia, serif; }
+.theme-title__slash { display: inline-block; margin-left: 52px; color: var(--pink); transform: rotate(12deg); }
+.theme-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr); column-gap: 13%; max-width: 1150px; margin-left: auto; }
+.theme-copy { font-size: 16px; line-height: 1.85; }
+.theme-copy p { margin: 0; }
+.theme-intro p:nth-child(2) { align-self: end; color: #c9b9c5; }
+.theme-break { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.3fr); gap: 9%; margin-top: 100px; align-items: center; }
+.fabric-print { display: block; width: 100%; aspect-ratio: 0.95; height: auto; transform: rotate(-7deg); clip-path: polygon(0 5%, 77% 0, 100% 20%, 94% 95%, 12% 100%, 12% 78%, 0 78%); }
+.theme-statement { --statement-display-size: 72px; margin: 0; max-width: 690px; font-size: 18px; }
+.theme-statement__large { display: block; margin-bottom: 28px; color: var(--pink); font: 400 var(--statement-display-size) / 1.04 'Redaction', Georgia, serif; }
+.theme-outro { max-width: 800px; margin: 80px 0 0 28%; color: #d7cbd3; }
+
+.section-cut { position: absolute; top: -40px; inset-inline: 0; height: 72px; overflow: hidden; pointer-events: none; }
+.section-cut span { position: relative; display: block; left: -5%; width: 110%; height: 15px; background: #211429; }
+.section-cut span:nth-child(1) { width: 42%; margin-left: 14%; }
+.section-cut span:nth-child(2) { width: 95%; margin-left: 10%; }
+.section-cut span:nth-child(3) { width: 84%; margin-left: -6%; }
+.section-cut--black span { background: #100d12; }
+.section-cut--pink span { background: var(--pink); }
+
+.tickets-section { isolation: isolate; padding: 72px 56px 112px; background: #211429; }
+.tickets-section::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: var(--rk-fabric-background, none); background-size: cover; background-position: center; opacity: 0.64; pointer-events: none; }
+.tickets-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; padding-bottom: 48px; }
+.tickets-header h2 { margin: 0; font: 400 104px / 1 'Redaction', Georgia, serif; }
+.tickets-header h2 > span { display: inline-block; color: var(--orange); margin-left: 25px; transform: rotate(17deg); }
+.tickets-header > p { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; }
+.ticket-objects { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+.ticket-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding-top: 40px; }
+.fashion-ticket { position: relative; min-width: 0; padding: 32px; color: #100d12; background: var(--paper); }
+.fashion-ticket__event { display: block; font-size: 10px; text-transform: uppercase; }
+.fashion-ticket__heading h3 { margin: 24px 0 30px; font: 400 36px / 1.05 'Redaction', Georgia, serif; }
+.fashion-ticket__price { font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fashion-ticket__price > span { font-size: 36px; }
+.fashion-ticket__punch { position: absolute; top: 15px; left: 50%; width: 12px; height: 12px; border-radius: 50%; background: #211429; transform: translateX(-50%); }
+.fashion-ticket__tear { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 20px; border-top: 1px dashed currentColor; }
+.fashion-ticket__tear a { display: inline-flex; min-height: 44px; align-items: center; border-bottom: 1px solid currentColor; font-size: 13px; }
+.fashion-ticket__tear a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.ticket-barcode { width: 50px; height: 28px; opacity: 0.75; background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px, currentColor 3px 5px, transparent 5px 6px, currentColor 6px 7px, transparent 7px 10px); }
+.fashion-ticket--early { background: var(--pink); padding: 42px 25px 24px; transform: rotate(-4deg); clip-path: polygon(0 25px, 25px 0, 100% 0, 100% 100%, 0 100%); }
+.fashion-ticket--late { background: var(--orange); padding: 42px 25px 24px; margin-top: 52px; transform: rotate(4deg); clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 0 100%); }
+.fashion-ticket--early .fashion-ticket__heading h3, .fashion-ticket--late .fashion-ticket__heading h3 { min-height: 76px; margin-bottom: 28px; }
+.fashion-ticket--vip { margin-top: 18px; padding: 32px 38px; transform: rotate(-1.5deg); clip-path: polygon(0 0, 100% 0, 100% 96%, 97% 98%, 94% 96%, 91% 98%, 88% 96%, 85% 98%, 82% 96%, 79% 98%, 76% 96%, 73% 98%, 70% 96%, 67% 98%, 64% 96%, 61% 98%, 58% 96%, 55% 98%, 52% 96%, 49% 98%, 46% 96%, 43% 98%, 40% 96%, 37% 98%, 34% 96%, 31% 98%, 28% 96%, 25% 98%, 22% 96%, 19% 98%, 16% 96%, 13% 98%, 10% 96%, 7% 98%, 4% 96%, 0 98%); }
+.fashion-ticket--vip .fashion-ticket__punch { display: none; }
+.fashion-ticket--vip .fashion-ticket__heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 24px; }
+.fashion-ticket--vip .fashion-ticket__heading h3 { margin: 0; font-size: 70px; }
+.ticket-details { margin-top: 16px; }
+.ticket-details summary { display: flex; min-height: 44px; justify-content: space-between; gap: 16px; align-items: center; cursor: pointer; font-size: 13px; list-style: none; }
+.ticket-details summary::-webkit-details-marker { display: none; }
+.ticket-details summary::after { content: '+'; font-size: 24px; font-weight: 400; }
+.ticket-details[open] summary::after { content: '−'; }
+.ticket-details p { margin: 12px 0 0; font-size: 14px; line-height: 1.75; }
+.fashion-ticket--supporter { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: 72px; grid-column: 1 / -1; margin: 8px 40px 0; padding: 36px 40px 28px; background: #2446d9; color: var(--paper); transform: rotate(1deg); clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px)); }
+.fashion-ticket--supporter .fashion-ticket__punch { display: none; }
+.fashion-ticket--supporter .fashion-ticket__heading { grid-column: 1; }
+.fashion-ticket--supporter .fashion-ticket__heading h3 { font-size: 45px; margin: 18px 0; }
+.fashion-ticket--supporter .fashion-ticket__price { font-size: 68px; }
+.fashion-ticket--supporter .ticket-details { grid-column: 2; grid-row: 1 / 5; margin-top: 0; align-self: center; }
+.fashion-ticket__minimum { margin: 8px 0 0; font-size: 12px; }
+.fashion-ticket--supporter .fashion-ticket__tear { grid-column: 1 / -1; }
+.checkout-fallback { display: block; width: fit-content; margin: 55px auto 0; padding: 8px 0; color: var(--paper); font-size: 12px; text-decoration: underline; text-underline-offset: 5px; }
+.checkout-shell { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #100d12 var(--rk-fabric-background, none) center / cover no-repeat; }
+.checkout-shell::backdrop { background: rgb(16 13 18 / 94%); }
+.checkout-shell #fienta_iframe { filter: invert(0.92) hue-rotate(180deg); }
+.checkout-close { position: fixed; z-index: 2147483647; top: 12px; right: 16px; min-height: 44px; padding: 10px 18px; border: 1px solid var(--paper); color: var(--paper); background: #100d12; font-size: 12px; }
+.checkout-close:hover { color: #100d12; background: var(--pink); }
+
+.film-section { padding: 80px 40px 92px; }
+.film-heading { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 42px; }
+.film-heading h2 { margin: 0; font: 400 94px / 1 'Redaction', Georgia, serif; }
+.film-heading > span { color: var(--orange); font: italic 400 104px / 1 'Redaction', Georgia, serif; }
+.movie-screen { position: relative; aspect-ratio: var(--film-ratio, 16 / 9); background: #08070a; }
+.aftermovie { display: block; width: 100%; height: 100%; object-fit: contain; filter: none; }
+.movie-cover { position: absolute; inset: 0; overflow: hidden; clip-path: polygon(0 2%, 58% 2%, 58% 0, 100% 0, 100% 97%, 82% 97%, 82% 100%, 0 100%); }
+.movie-cover > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.movie-cover__scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 3px, rgb(16 13 18 / 20%) 3px 4px); pointer-events: none; }
+.movie-play { position: absolute; left: 5%; bottom: 10%; display: flex; align-items: center; gap: 40px; min-height: 76px; padding: 18px 28px; color: #100d12; background: var(--pink); border: 0; transform: rotate(-3deg); transition: background 180ms; }
+.movie-play:hover { background: var(--orange); }
+.movie-play > span:first-child { font: 400 36px / 1.1 'Redaction', Georgia, serif; }
+.movie-play__symbol { display: block; width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 14px solid currentColor; }
+.movie-screen[data-state='playing'] .movie-cover, .movie-screen[data-state='paused'] .movie-cover { display: none; }
+.movie-screen[data-state='playing'], .movie-screen[data-state='paused'] { clip-path: none; }
+.movie-error { margin-top: 16px; padding: 16px 0; border-top: 1px solid var(--line); color: var(--paper); font-size: 14px; line-height: 1.6; }
+.movie-error p { margin: 0 0 8px; }
+.movie-error a { text-decoration: underline; text-underline-offset: 4px; }
+.film-caption { display: flex; gap: 20px; justify-content: space-between; margin-top: 18px; font-size: 11px; color: #b7a9b5; }
+.film-caption span:last-child { text-transform: uppercase; }
+
+.sponsors-section { padding: 56px 40px 110px; }
+.sponsors-section h2 { margin: 36px 0 66px; max-width: 700px; font: 400 78px / 1.02 'Redaction', Georgia, serif; }
+.sponsor-wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 30px; row-gap: 32px; padding-block: 30px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sponsor { display: flex; min-width: 0; min-height: 108px; align-items: center; justify-content: center; padding: 12px; }
+.sponsor img { display: block; max-width: 100%; width: 165px; max-height: 74px; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.88; transition: transform 160ms, opacity 160ms; }
+.sponsor img.sponsor__tonal { filter: grayscale(1); opacity: 0.95; }
+.sponsor:hover img { opacity: 1; transform: translateX(3px) skewX(-3deg); }
+[data-effects='off'] .sponsor:hover img { transform: none; }
+@media (prefers-reduced-motion: reduce) { .sponsor:hover img { transform: none; } }
+.sponsor__placeholder { text-align: center; font-size: 17px; }
+.sponsor__placeholder small { display: block; margin-top: 8px; color: #c9b9c5; font-size: 10px; }
+
+.site-footer { padding: 56px 40px 26px; background: var(--pink); color: #100d12; }
+.footer-date { display: flex; justify-content: space-between; gap: 20px; font-size: 14px; }
+.site-footer h2 { position: relative; margin: 50px 0 60px; font: 400 160px / 1.06 'Redaction', Georgia, serif; }
+.site-footer h2 > span { position: absolute; right: 0; bottom: 0; font-size: 180px; }
+.footer-information { display: grid; grid-template-columns: 1.1fr 1fr 1.1fr 0.6fr; gap: 32px; padding-top: 30px; border-top: 1px solid rgb(16 13 18 / 35%); }
+.footer-information h3 { margin: 0 0 18px; font-size: 11px; font-weight: 500; text-transform: uppercase; }
+.footer-information p, .footer-information a { margin: 0; font-size: 13px; line-height: 1.8; }
+.footer-information a { display: block; width: fit-content; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.footer-information a:hover { text-decoration: underline; }
+.footer-information .footer-social-link { display: flex; min-height: 40px; align-items: center; gap: 9px; }
+.footer-information .contact-button { display: inline-flex; min-height: 44px; margin-top: 16px; padding: 10px 15px; align-items: center; gap: 9px; border: 1px solid currentColor; font-size: 12px; }
+.footer-information .contact-button:hover { color: var(--pink); background: #100d12; text-decoration: none; }
+.footer-social-link svg, .contact-button svg { width: 17px; height: 17px; flex-shrink: 0; }
+.footer-information p { margin-top: 5px; }
+.footer-colophon { display: flex; justify-content: space-between; gap: 24px; margin-top: 62px; padding-top: 22px; border-top: 1px solid rgb(16 13 18 / 35%); font-size: 11px; }
+.footer-colophon a { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 1800px) {
+  .chapter-nav { padding-inline: 60px; }
+  .theme-section, .film-section, .sponsors-section, .site-footer { padding-inline: 60px; }
+  .theme-intro { max-width: 1360px; }
+  .theme-title { font-size: 210px; }
+  .theme-statement { max-width: 850px; }
+  .theme-statement { --statement-display-size: 90px; }
+  .theme-break { grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr); }
+  .theme-outro { max-width: 1000px; }
+  .ticket-objects { gap: 80px; }
+  .tickets-section { padding-inline: 80px; }
+  .fashion-ticket__heading h3 { font-size: 45px; }
+  .site-footer h2 { font-size: 200px; }
+  .site-footer h2 > span { font-size: 240px; }
+}
+
+@media (max-width: 1100px) {
+  .theme-title { font-size: 136px; }
+  .theme-intro { column-gap: 8%; }
+  .theme-statement { --statement-display-size: 56px; }
+  .theme-outro { margin-left: 15%; }
+  .tickets-section { padding-inline: 40px; }
+  .ticket-objects { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; }
+  .ticket-pair { gap: 18px; }
+  .fashion-ticket--early, .fashion-ticket--late { padding-inline: 18px; }
+  .fashion-ticket__heading h3 { font-size: 30px; }
+  .fashion-ticket__price { font-size: 40px; }
+  .fashion-ticket__event { font-size: 9px; }
+  .fashion-ticket--vip { padding-inline: 28px; }
+  .fashion-ticket--vip .fashion-ticket__heading h3 { font-size: 60px; }
+  .fashion-ticket--supporter { margin-inline: 0; column-gap: 40px; }
+  .ticket-barcode { width: 34px; }
+  .film-heading h2 { font-size: 72px; }
+  .film-heading > span { font-size: 80px; }
+  .sponsor-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .site-footer h2 { font-size: 120px; }
+  .site-footer h2 > span { font-size: 130px; }
+  .footer-information { grid-template-columns: 1fr 1fr; gap: 36px 64px; }
+}
+
+@media (max-width: 900px) {
+  .ticket-objects { display: block; }
+  .ticket-pair { max-width: 550px; margin: 0 auto 60px; gap: 40px; }
+  .fashion-ticket--vip { max-width: 650px; margin: 0 auto 60px; }
+  .fashion-ticket--supporter { max-width: 700px; margin: 0 auto; }
+  .fashion-ticket__heading h3 { font-size: 36px; }
+  .fashion-ticket__price { font-size: 52px; }
+  .tickets-header > p { max-width: 160px; text-align: right; line-height: 1.7; }
+  .site-footer h2 > span { position: static; display: block; margin-top: 28px; font-size: 100px; }
+}
+
+@media (max-width: 760px) {
+  html { scroll-padding-top: 68px; }
+  .section { scroll-margin-top: 68px; }
+  .chapter-nav { min-height: 58px; padding: 7px 20px; gap: 16px; }
+  .chapter-nav__brand .wordmark__sign { font-size: 24px; }
+  .chapter-nav__brand .wordmark__sign img { width: 28px; height: 20px; }
+  .chapter-nav__links { flex: 1; justify-content: space-between; gap: 12px; }
+  .chapter-nav__links a { font-size: 11px; }
+  .section-eyebrow { font-size: 10px; }
+  .theme-section { padding: 46px 20px 94px; }
+  .theme-title { margin: 36px 0; font-size: 93px; }
+  .theme-title__slash { margin-left: 20px; }
+  .theme-intro { grid-template-columns: 1fr; gap: 28px; }
+  .theme-copy { font-size: 15px; line-height: 1.9; }
+  .theme-intro p:nth-child(2) { max-width: 90%; margin-left: 10%; }
+  .theme-break { position: relative; grid-template-columns: 1fr; margin-top: 50px; gap: 30px; }
+  .fabric-print { width: 64%; aspect-ratio: 1.2; margin-left: -20px; transform: rotate(-8deg); }
+  .theme-statement { --statement-display-size: 48px; margin-left: 8%; font-size: 16px; }
+  .theme-statement__large { margin-bottom: 18px; }
+  .theme-outro { margin: 36px 0 0; }
+  .tickets-section { padding: 52px 25px 80px; }
+  .tickets-header { align-items: flex-start; flex-direction: column; gap: 18px; padding-bottom: 30px; }
+  .tickets-header h2 { font-size: 76px; }
+  .tickets-header > p { margin: 0; max-width: none; text-align: left; font-size: 11px; }
+  .ticket-pair { gap: 18px; padding-top: 12px; margin-bottom: 44px; }
+  .fashion-ticket--early, .fashion-ticket--late { padding: 35px 16px 18px; }
+  .fashion-ticket__heading h3 { font-size: 29px; }
+  .fashion-ticket--early .fashion-ticket__heading h3, .fashion-ticket--late .fashion-ticket__heading h3 { min-height: 62px; margin-block: 19px 24px; }
+  .fashion-ticket__price { font-size: 34px; }
+  .fashion-ticket__event { font-size: 8px; line-height: 1.6; }
+  .fashion-ticket__tear { gap: 10px; padding-top: 12px; margin-top: 23px; }
+  .fashion-ticket__tear a { font-size: 11px; }
+  .ticket-barcode { width: 26px; height: 25px; }
+  .fashion-ticket--vip { margin-bottom: 38px; padding: 26px 25px 34px; }
+  .fashion-ticket--vip .fashion-ticket__heading h3 { font-size: 64px; }
+  .fashion-ticket--vip .fashion-ticket__price { font-size: 44px; }
+  .ticket-details p { font-size: 14px; line-height: 1.8; }
+  .fashion-ticket--supporter { display: block; padding: 28px 25px; transform: rotate(1deg); }
+  .fashion-ticket--supporter .fashion-ticket__heading h3 { font-size: 42px; }
+  .fashion-ticket--supporter .fashion-ticket__price { font-size: 56px; }
+  .fashion-ticket--supporter .ticket-details { margin-top: 24px; }
+  .checkout-fallback { font-size: 10px; margin-top: 34px; }
+  .film-section { padding: 52px 20px 64px; }
+  .film-heading { margin-bottom: 24px; align-items: flex-end; gap: 14px; }
+  .film-heading h2 { font-size: 34px; }
+  .film-heading > span { font-size: 42px; }
+  .movie-play { min-height: 50px; padding: 12px 16px; gap: 20px; left: 6%; bottom: 12%; }
+  .movie-play > span:first-child { font-size: 24px; }
+  .movie-play__symbol { border-top-width: 7px; border-bottom-width: 7px; border-left-width: 10px; }
+  .film-caption { margin-top: 12px; font-size: 9px; }
+  .film-caption span:last-child { display: none; }
+  .movie-error { font-size: 13px; }
+  .sponsors-section { padding: 28px 20px 88px; }
+  .sponsors-section h2 { margin: 28px 0 36px; font-size: 56px; }
+  .sponsor-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-block: 20px; }
+  .sponsor { min-height: 96px; padding: 8px; }
+  .sponsor img { max-height: 74px; }
+  .sponsor__placeholder { font-size: 12px; }
+  .sponsor__placeholder small { font-size: 8px; }
+  .site-footer { padding: 36px 20px 24px; }
+  .footer-date { font-size: 12px; }
+  .site-footer h2 { margin: 40px 0; font-size: 78px; }
+  .site-footer h2 > span { margin-top: 20px; font-size: 75px; }
+  .footer-information { grid-template-columns: 1fr; gap: 28px; padding-top: 26px; }
+  .footer-information h3 { margin-bottom: 10px; }
+  .footer-information p, .footer-information a { font-size: 14px; }
+  .footer-colophon { margin-top: 40px; font-size: 9px; gap: 16px; }
+}
+
+@media (max-width: 350px) {
+  .chapter-nav { padding-inline: 16px; gap: 8px; }
+  .chapter-nav__links { gap: 8px; }
+  .chapter-nav__links a { font-size: 10px; }
+  .theme-title { font-size: 75px; }
+  .theme-title__slash { margin-left: 8px; }
+  .theme-statement { --statement-display-size: 42px; }
+  .tickets-section { padding-inline: 22px; }
+  .ticket-pair { grid-template-columns: 1fr; max-width: 220px; gap: 20px; }
+  .fashion-ticket--late { margin-top: 0; }
+  .fashion-ticket__heading h3 { font-size: 35px; }
+  .fashion-ticket__price { font-size: 46px; }
+  .fashion-ticket__event { font-size: 10px; }
+  .fashion-ticket__tear a { font-size: 13px; }
+  .fashion-ticket--early .fashion-ticket__heading h3, .fashion-ticket--late .fashion-ticket__heading h3 { min-height: 0; }
+  .fashion-ticket--vip .fashion-ticket__heading h3 { font-size: 56px; }
+  .fashion-ticket--vip .fashion-ticket__price { font-size: 36px; }
+  .film-heading h2 { font-size: 28px; }
+  .film-heading > span { font-size: 34px; }
+  .sponsor-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-footer h2 { font-size: 66px; }
+  .footer-colophon { flex-direction: column; gap: 12px; }
+}
