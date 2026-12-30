@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { content } from '../src/content';
+import { content } from '../source/src/content';
 
 for (const viewport of [
   { name: 'desktop', width: 1440, height: 960 },

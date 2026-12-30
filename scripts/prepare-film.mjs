@@ -47,7 +47,7 @@ try {
   }, { baseURL, requestedTime });
   await mkdir('.qa', { recursive: true });
   await writeFile('.qa/film-original-frame.png', Buffer.from(result.original.split(',')[1], 'base64'));
-  await writeFile('public/aftermovie-poster.webp', Buffer.from(result.poster.split(',')[1], 'base64'));
+  await writeFile('source/public/aftermovie-poster.webp', Buffer.from(result.poster.split(',')[1], 'base64'));
   await writeFile('.qa/film-metadata.json', JSON.stringify(result.metadata, null, 2));
   console.log(result.metadata);
 } finally {

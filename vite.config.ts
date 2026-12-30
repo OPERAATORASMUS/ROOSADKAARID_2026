@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite';
-import { content } from './src/content.ts';
+import { content } from './source/src/content.ts';
 
 export default defineConfig({
+  root: 'source',
   base: './',
   plugins: [{
     name: 'fienta-checkout',
@@ -17,6 +18,8 @@ export default defineConfig({
     },
   }],
   build: {
+    outDir: '../dist',
+    emptyOutDir: true,
     target: 'es2022',
   },
 });

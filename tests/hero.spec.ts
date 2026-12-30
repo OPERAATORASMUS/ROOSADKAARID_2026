@@ -140,8 +140,8 @@ test('countdown uses the Estonian event time and handles the ending', async ({ p
   await expect(page.locator('[data-unit="0"]')).toHaveText('00');
 });
 
-test('touch devices get the lighter shader and can cut horizontally', async ({ browser }) => {
-  const context = await browser.newContext({ ...devices['iPhone 13'], baseURL: 'http://127.0.0.1:5173' });
+test('touch devices get the lighter shader and can cut horizontally', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ ...devices['iPhone 13'], baseURL });
   const page = await context.newPage();
   await openHero(page);
   await expect(page.locator('.artwork canvas')).toHaveAttribute('data-quality', 'light');

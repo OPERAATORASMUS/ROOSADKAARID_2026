@@ -9,35 +9,35 @@ npm ci
 npm run dev
 ```
 
-Kasuta terminalis näidatud kohalikku aadressi. Projekt kasutab Vite'i; `index.html` otse failina avamine ei käivita TypeScripti.
+Kasuta terminalis näidatud kohalikku aadressi. Muudetavad lähtefailid asuvad kaustas `source/`.
 
 ```sh
 npm run build
 npm run preview
 ```
 
-Avaldamiseks mõeldud failid tekivad kausta `dist/`.
+`npm run build` ehitab lehe kausta `dist/` ja kopeerib valmis veebifailid automaatselt projekti juurkausta. Juurkausta `index.html`, `assets/`, `sponsors/`, `licenses/`, logod ja poster on valmis avaldamiseks. Neid ei muudeta käsitsi. Kohalik server on vajalik ka valmis lehe vaatamiseks; `npm run preview` näitab sama ehituse tulemust.
 
 ## GitHub Pages
 
-Lehe tootmisharu on `uuendusel`. Fail `.github/workflows/deploy-pages.yml` ehitab selle haru iga GitHubi saadetud muudatuse järel lehe käsuga `npm ci` ja `npm run build` ning avaldab ainult `dist/` sisu.
+Lehe tootmisharu on `uuendusel`. GitHub Pages kasutab seadistust **Deploy from a branch → uuendusel → / (root)**. Juurkaustas on ehitatud leht koos kõigi vajalike failidega; eraldi Vite'i ehitamise töövoogu GitHubis pole.
 
-GitHubi hoidla jaotises **Settings → Pages → Build and deployment → Source** peab olema valitud **GitHub Actions**, mitte haru juurkausta otse avaldamine. Juurkausta `index.html` on Vite'i lähtefail; server peab pakkuma ehitatud `dist/index.html` faili koos `dist/assets/` ja avalike materjalidega. Ehitatud faile pole vaja käsitsi Git-harusse lisada.
+Pärast lähtefailide muutmist käivita `npm run build`, lisa valmis failid koos lähtefailidega Git-i ning saada haru GitHubi. Eelmise ehituse failid kaustades `assets/`, `sponsors/` ja `licenses/` asendatakse automaatselt. Ära hoia neis kaustades käsitsi lisatud materjale; uued materjalid käivad kausta `source/public/`.
 
-Domeen `roosad.ee` jääb alles. Töövoog kopeerib olemasoleva juurkausta `CNAME` faili avaldatavasse kausta ja lisab `.nojekyll` märgise. Avaldamise tulemust näeb GitHubi **Actions** vaates töövoos **Deploy Vite site to GitHub Pages**. Kui tootmisharu tulevikus muutub, tuleb muuta töövoo `on.push.branches` väärtust ja Pagesi keskkonna lubatud harusid.
+Domeen `roosad.ee` on failis `CNAME` ja GitHubi Pagesi seadetes. Tühi `.nojekyll` fail ütleb Pagesile, et failid on juba valmis. GitHub kasutab ka harust avaldamiseks oma Pagesi töövoogu. Kui konto arvelduslukk takistab selle käivitamist, tuleb see lahendada GitHubi konto seadetes; veebifailide muutmine kontolukku ei eemalda.
 
 ## Sisu ja kujundus
 
-- `src/content.ts`: sündmuse andmed, tekstid, piletihinnad, sponsorite nimed ja lingid.
-- `src/artwork.ts`: Three.js, tüpograafiatekstuur, hiire- ja puutelõiked ning staatiline Canvas 2D varuvaade.
-- `src/shaders/`: kanga reljeef, skännijooned, Bayeri raster ja lõike all olev kiht.
-- `src/style.css`: paigutus, värvid ja ekraanisuuruste erisused.
-- `src/sections.ts` ja `src/sections.css`: ülejäänud lehe küljendus.
-- `src/scroll-effects.ts`: kerimisega seotud lõiked ja tekstide avanemine.
-- `src/theme-glitch.ts` ja `src/theme-glitch.css`: teema pealkirja nähtavusega piiratud glitch ning tekstiplokkide nihkes värvikanalid.
-- `src/ui.ts`: päise originaallogo, sotsiaalmeediaikoonid ja kontaktiikoonid.
-- `src/checkout.ts`: Fienta akna fookus ja klaviatuuriga sulgemine.
-- `src/film.ts`: video käivitamine, kordusvaatamine ja veaseisund.
+- `source/src/content.ts`: sündmuse andmed, tekstid, piletihinnad, sponsorite nimed ja lingid.
+- `source/src/artwork.ts`: Three.js, tüpograafiatekstuur, hiire- ja puutelõiked ning staatiline Canvas 2D varuvaade.
+- `source/src/shaders/`: kanga reljeef, skännijooned, Bayeri raster ja lõike all olev kiht.
+- `source/src/style.css`: paigutus, värvid ja ekraanisuuruste erisused.
+- `source/src/sections.ts` ja `source/src/sections.css`: ülejäänud lehe küljendus.
+- `source/src/scroll-effects.ts`: kerimisega seotud lõiked ja tekstide avanemine.
+- `source/src/theme-glitch.ts` ja `source/src/theme-glitch.css`: teema pealkirja nähtavusega piiratud glitch ning tekstiplokkide nihkes värvikanalid.
+- `source/src/ui.ts`: päise originaallogo, sotsiaalmeediaikoonid ja kontaktiikoonid.
+- `source/src/checkout.ts`: Fienta akna fookus ja klaviatuuriga sulgemine.
+- `source/src/film.ts`: video käivitamine, kordusvaatamine ja veaseisund.
 
 Fondid Redaction ja IBM Plex Mono laaditakse kohalikest pakettidest. Telefonis kasutatakse madalamat pikslitihedust ja 30 kaadrit sekundis; nähtamatu vaate ja vähendatud liikumise süsteemieelistuse korral renderdustsükkel peatub. Käsitsi lüliteid pole. Süsteemieelistuse muutumisel peatuvad ka teema glitch ja tekstiplokkide animatsioonid ning põhitekst jääb tervikuna nähtavaks. Pealkirja aluskujutis ei vilgu: liiguvad ainult selle piiratud lõiked ja värvikanalid.
 
@@ -52,15 +52,17 @@ npm run test:visual
 
 Kontrollid hõlmavad eri ekraanisuurusi, lõike tegelikku pikslimuutust, puutesündmusi, loendurit, piletilinki, avangu vahelejätmist, süsteemi liikumiseelistust ja WebGL-ita varuvaadet. Ekraanipildid salvestatakse ignoreeritud kausta `.qa/`.
 
+Valmis juurkausta lehe kontrollimiseks käivita seal staatiline HTTP-server ja määra testidele selle aadress, näiteks `RK_PREVIEW_URL=http://127.0.0.1:4173 npm run test:visual`.
+
 Lehe kontrollid võrdlevad ka teemateksti originaaliga, avavad pileti kirjeldused, käivitavad video ja kontrollivad Fienta tegelikku pileti eelvalikut. Fienta kontroll vajab võrguühendust; see ei sisesta ostja andmeid ega soorita ostu.
 
 ## Materjalid
 
-Sponsorilogod pärinevad kasutaja PDF-i lehekülgedelt 17–22. Svensky jaoks on kasutatud projektis olnud `SVENSKY_PROMO.png` faili, sest PDF-i selle pealkirja all oli teise kaubamärgi pilt. Boosti kasutaja saadetud variandiga kattuv läbipaistev logo on salvestatud [Boost Juice Eesti originaalfailist](https://www.boostjuicebars.ee/img/boost-juice-logo.png) faili `public/sponsors/boost-juice.png`; selle halltoonid säilitavad tähtede eristatavuse. Lilleideede logo PDF-is puudub: selle `logo` väärtus failis `src/content.ts` on `null` ja leht kuvab märgistatud kohatäite. Õige logo lisamisel pane fail kausta `public/sponsors/` ja määra konfiguratsioonis selle suhteline aadress.
+Sponsorilogod pärinevad kasutaja PDF-i lehekülgedelt 17–22. Svensky jaoks on kasutatud projektis olnud `SVENSKY_PROMO.png` faili, sest PDF-i selle pealkirja all oli teise kaubamärgi pilt. Boosti kasutaja saadetud variandiga kattuv läbipaistev logo on salvestatud [Boost Juice Eesti originaalfailist](https://www.boostjuicebars.ee/img/boost-juice-logo.png) faili `source/public/sponsors/boost-juice.png`; selle halltoonid säilitavad tähtede eristatavuse. Lilleideede logo PDF-is puudub: selle `logo` väärtus failis `source/src/content.ts` on `null` ja leht kuvab märgistatud kohatäite. Õige logo lisamisel pane fail kausta `source/public/sponsors/` ja määra konfiguratsioonis selle suhteline aadress.
 
-Päise R-i ja K vahel kasutatakse originaali `valge logo no BG - Copy.png` koopiat `public/brand-logo.png`. Sotsiaalmeedia kaubamärgiikoonid pärinevad Simple Iconsist, kirja- ja piletiikoonid Lucidest.
+Päise R-i ja K vahel kasutatakse kasutaja originaallogo koopiat `source/public/brand-logo.png`. Sotsiaalmeedia kaubamärgiikoonid pärinevad Simple Iconsist, kirja- ja piletiikoonid Lucidest.
 
-`tasustavideo.mp4` on kasutaja olemasolev video; seda ei laadita avavaate juures ega käivitata automaatselt. Ditheritud poster on loodud sama video 40. sekundi kaadrist. Uuesti tegemiseks käivita arendusserveri kõrval `node scripts/prepare-film.mjs 40`. Esitamise ja pausi ajal on video puhas, ilma katvate efektideta.
+`source/tasustavideo.mp4` on kasutaja olemasolev video; seda ei laadita avavaate juures ega käivitata automaatselt. Ditheritud poster on loodud sama video 40. sekundi kaadrist. Uuesti tegemiseks käivita arendusserveri kõrval `node scripts/prepare-film.mjs 40`, seejärel ehita leht uuesti. Esitamise ja pausi ajal on video puhas, ilma katvate efektideta.
 
 Fienta kasutab [ametlikku embed.js-liidestust](https://fienta.com/et/abi/korraldajale/lisa-ostuprotsess-oma-veebilehele). Piletiliikide ID-d on kontrollitud [ürituse lehelt](https://fienta.com/et/roosad-kaarid-2027). Kui skript on blokeeritud, töötab link edasi uuel vahelehel; iOS-i suunamise käitumise määrab Fienta enda liidestus.
 
