@@ -16,7 +16,15 @@ npm run build
 npm run preview
 ```
 
-Avaldamiseks mõeldud failid tekivad kausta `dist/`. Praegune töö ei avalda lehte ega muuda domeeni seadistust.
+Avaldamiseks mõeldud failid tekivad kausta `dist/`.
+
+## GitHub Pages
+
+Lehe tootmisharu on `uuendusel`. Fail `.github/workflows/deploy-pages.yml` ehitab selle haru iga GitHubi saadetud muudatuse järel lehe käsuga `npm ci` ja `npm run build` ning avaldab ainult `dist/` sisu.
+
+GitHubi hoidla jaotises **Settings → Pages → Build and deployment → Source** peab olema valitud **GitHub Actions**, mitte haru juurkausta otse avaldamine. Juurkausta `index.html` on Vite'i lähtefail; server peab pakkuma ehitatud `dist/index.html` faili koos `dist/assets/` ja avalike materjalidega. Ehitatud faile pole vaja käsitsi Git-harusse lisada.
+
+Domeen `roosad.ee` jääb alles. Töövoog kopeerib olemasoleva juurkausta `CNAME` faili avaldatavasse kausta ja lisab `.nojekyll` märgise. Avaldamise tulemust näeb GitHubi **Actions** vaates töövoos **Deploy Vite site to GitHub Pages**. Kui tootmisharu tulevikus muutub, tuleb muuta töövoo `on.push.branches` väärtust ja Pagesi keskkonna lubatud harusid.
 
 ## Sisu ja kujundus
 
