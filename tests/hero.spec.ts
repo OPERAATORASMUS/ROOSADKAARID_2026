@@ -116,7 +116,7 @@ test('reduced motion and the WebGL-free fallback keep the page usable', async ({
 
 test('entry is skippable and a blocked embed falls back to a new tab', async ({ page, context }) => {
   await page.route('https://fienta.com/embed.js', route => route.abort());
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'Jäta avang vahele' }).click();
   await expect(page.locator('.skip-intro')).toBeHidden();
   const ticket = page.locator('.ticket-link');
