@@ -1,5 +1,5 @@
-.theme-title__word { position: relative; display: inline-block; white-space: nowrap; }
-.theme-title__word::before, .theme-title__word::after,
+:is(.theme-title__word, .hero-theme__word) { position: relative; display: inline-block; white-space: nowrap; }
+:is(.theme-title__word, .hero-theme__word)::before, :is(.theme-title__word, .hero-theme__word)::after,
 .glitch-reveal::before, .glitch-reveal::after {
   position: absolute;
   inset: 0;
@@ -7,10 +7,10 @@
   user-select: none;
   opacity: 0;
 }
-.theme-title__word::before { content: attr(data-glitch-text) / ''; color: var(--pink); }
-.theme-title__word::after { content: attr(data-text) / ''; color: #426bff; }
-.theme-title__word.is-glitching::before { opacity: 1; animation: glitch-channel-a 740ms steps(1, end) both; }
-.theme-title__word.is-glitching::after { opacity: 1; animation: glitch-channel-b 740ms steps(1, end) both; }
+:is(.theme-title__word, .hero-theme__word)::before { content: attr(data-glitch-text) / ''; color: var(--pink); }
+:is(.theme-title__word, .hero-theme__word)::after { content: attr(data-text) / ''; color: #426bff; }
+:is(.theme-title__word, .hero-theme__word).is-glitching::before { opacity: 1; animation: glitch-channel-a 740ms steps(1, end) both; }
+:is(.theme-title__word, .hero-theme__word).is-glitching::after { opacity: 1; animation: glitch-channel-b 740ms steps(1, end) both; }
 
 .glitch-reveal { position: relative; }
 .glitch-reveal::before, .glitch-reveal::after { content: attr(data-glitch-copy) / ''; }
@@ -36,11 +36,11 @@
   85% { clip-path: inset(60% 0 21% 0); transform: translateX(-3px); }
 }
 
-[data-effects='off'] .theme-title__word::before,
-[data-effects='off'] .theme-title__word::after,
+[data-effects='off'] :is(.theme-title__word, .hero-theme__word)::before,
+[data-effects='off'] :is(.theme-title__word, .hero-theme__word)::after,
 [data-effects='off'] .glitch-reveal::before,
 [data-effects='off'] .glitch-reveal::after { animation: none !important; opacity: 0 !important; }
 @media (prefers-reduced-motion: reduce) {
-  .theme-title__word::before, .theme-title__word::after,
+  :is(.theme-title__word, .hero-theme__word)::before, :is(.theme-title__word, .hero-theme__word)::after,
   .glitch-reveal::before, .glitch-reveal::after { animation: none !important; opacity: 0 !important; }
 }

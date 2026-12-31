@@ -1,6 +1,6 @@
 import {
   CanvasTexture, LinearFilter, Mesh, OrthographicCamera,
-  PlaneGeometry, Scene, ShaderMaterial, Vector2, WebGLRenderer,
+  PlaneGeometry, Scene, ShaderMaterial, Vector2, Vector4, WebGLRenderer,
 } from 'three';
 import vertexShader from './shaders/fabric.vert?raw';
 import fragmentShader from './shaders/fabric.frag?raw';
@@ -22,6 +22,8 @@ export class FabricArtwork {
   private readonly time = { value: 0 };
   private readonly motion = { value: 1 };
   private readonly printStrength = { value: 1 };
+  private readonly themeGlitch = { value: 0 };
+  private readonly themeBounds = { value: new Vector4() };
   private readonly resolution = { value: new Vector2(1, 1) };
   private readonly material: ShaderMaterial;
   private readonly resizeObserver: ResizeObserver;
@@ -52,6 +54,8 @@ export class FabricArtwork {
         uTime: this.time,
         uMotion: this.motion,
         uPrintStrength: this.printStrength,
+        uThemeGlitch: this.themeGlitch,
+        uThemeBounds: this.themeBounds,
         uEntrance: this.entrance,
       },
       depthTest: false,
@@ -136,7 +140,13 @@ export class FabricArtwork {
     this.paintText(this.titleLines[0], x, top, lineWidth, space * 0.35, '#f2e9ed');
     this.paintText(this.titleLines[1], mobile ? x + 7 : x + this.width * 0.06, top + space * 0.39, lineWidth * 0.97, space * 0.37, '#f2e9ed');
     this.paintText(this.titleLines[2], x + (mobile ? 3 : 6), top + space * 0.81, this.width * (mobile ? 0.40 : 0.23), space * 0.19, '#ff37a6');
-    this.paintText(this.theme, this.width * (mobile ? 0.53 : 0.35), top + space * 0.81, this.width * (mobile ? 0.42 : 0.30), space * 0.19, '#ff37a6');
+    const theme = this.paintText(this.theme, this.width * (mobile ? 0.53 : 0.35), top + space * 0.81, this.width * (mobile ? 0.42 : 0.30), space * 0.19, '#ff37a6');
+    this.themeBounds.value.set(
+      (theme.x - 4) / this.width,
+      1 - (theme.y + theme.height + 4) / this.height,
+      (theme.x + theme.width + 4) / this.width,
+      1 - (theme.y - 4) / this.height,
+    );
   }
 
   private paintText(text: string, x: number, top: number, width: number, height: number, color: string) {
@@ -148,6 +158,7 @@ export class FabricArtwork {
     this.ink.fillStyle = color;
     const metrics = this.ink.measureText(text);
     this.ink.fillText(text, x, top + metrics.actualBoundingBoxAscent);
+    return { x, y: top, width: metrics.width, height: metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent };
   }
 
   private drawFallback(showInk = true) {
@@ -243,6 +254,11 @@ export class FabricArtwork {
     this.motion.value = enabled ? 1 : 0;
     this.clearCuts();
     this.updateLoop();
+    this.draw();
+  }
+
+  setThemeGlitch(active: boolean) {
+    this.themeGlitch.value = active ? 1 : 0;
     this.draw();
   }
 

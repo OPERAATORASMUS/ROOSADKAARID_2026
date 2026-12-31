@@ -8,6 +8,8 @@ uniform float uTime;
 uniform float uEntrance;
 uniform float uMotion;
 uniform float uPrintStrength;
+uniform float uThemeGlitch;
+uniform vec4 uThemeBounds;
 varying vec2 vUv;
 
 float bayer4(vec2 position) {
@@ -83,9 +85,21 @@ void main() {
   float strip = floor(uv.y * 23.0);
   float stripOffset = sin(strip * 21.31) * 0.10 * pow(1.0 - uEntrance, 2.0);
   vec2 inkUV = uv + vec2(relief * 0.007 + stripOffset + cut * 0.011, relief * 0.004);
-  vec4 ink = texture2D(uInk, inkUV);
-  vec4 redInk = texture2D(uInk, inkUV + vec2(0.003 * cut, 0.0));
-  vec4 blueInk = texture2D(uInk, inkUV - vec2(0.003 * cut, 0.0));
+  // Cut only the GLITCH lettering into displaced strips; leave the cloth and other text intact.
+  vec2 printUV = inkUV;
+  float channelShift = 0.003 * cut;
+  if (uThemeGlitch * uMotion > 0.0) {
+    float themeMask = step(uThemeBounds.x, inkUV.x) * step(inkUV.x, uThemeBounds.z);
+    themeMask *= step(uThemeBounds.y, inkUV.y) * step(inkUV.y, uThemeBounds.w);
+    float phase = floor(uTime * 6.5);
+    float band = floor((inkUV.y - uThemeBounds.y) * uResolution.y / 6.0);
+    printUV.x += sin(band * 21.31 + phase * 7.13) * 8.0 * themeMask / uResolution.x;
+    channelShift += 5.0 * themeMask / uResolution.x;
+  }
+  vec2 channelOffset = vec2(channelShift, 0.0);
+  vec4 ink = texture2D(uInk, printUV);
+  vec4 redInk = texture2D(uInk, printUV + channelOffset);
+  vec4 blueInk = texture2D(uInk, printUV - channelOffset);
   vec3 printColor = ink.rgb * (0.91 + shade * 0.09 - lines * 0.07);
   color = mix(color, printColor, ink.a * uPrintStrength);
   color += vec3(0.37, 0.01, 0.09) * max(redInk.a - ink.a, 0.0) * uPrintStrength;

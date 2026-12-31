@@ -34,7 +34,7 @@ Domeen `roosad.ee` on failis `CNAME` ja GitHubi Pagesi seadetes. Tühi `.nojekyl
 - `source/src/style.css`: paigutus, värvid ja ekraanisuuruste erisused.
 - `source/src/sections.ts` ja `source/src/sections.css`: ülejäänud lehe küljendus.
 - `source/src/scroll-effects.ts`: kerimisega seotud lõiked ja tekstide avanemine.
-- `source/src/theme-glitch.ts` ja `source/src/theme-glitch.css`: teema pealkirja nähtavusega piiratud glitch ning tekstiplokkide nihkes värvikanalid.
+- `source/src/theme-glitch.ts` ja `source/src/theme-glitch.css`: avavaate sagedam ja teema pealkirja aeglasem nähtavusega piiratud glitch ning tekstiplokkide nihkes värvikanalid. Avavaate suur sõna nihkub shader'is ribadeks koos päise väikese teematekstiga.
 - `source/src/ui.ts`: päise originaallogo, sotsiaalmeediaikoonid ja kontaktiikoonid.
 - `source/src/checkout.ts`: Fienta akna fookus ja klaviatuuriga sulgemine.
 - `source/src/film.ts`: video käivitamine, kordusvaatamine ja veaseisund.

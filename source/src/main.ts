@@ -6,7 +6,7 @@ import { setupFilm } from './film';
 import { setupFabricPrint } from './print';
 import { setupCheckout } from './checkout';
 import { setupChapterNavigation, setupScrollEffects } from './scroll-effects';
-import { setupThemeGlitch } from './theme-glitch';
+import { setupHeroGlitch, setupThemeGlitch } from './theme-glitch';
 import { brandMark, initializeIcons, socialIcon } from './ui';
 import './style.css';
 import './sections.css';
@@ -37,7 +37,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 
       <div class="hero-kicker">
         <time datetime="${event.startsAt}">${event.date}</time>
-        <span class="hero-kicker__theme">${event.theme}</span>
+        <span class="hero-kicker__theme"><span class="hero-theme__word" data-text="${event.theme}" data-glitch-text="${event.theme}">${event.theme}</span></span>
       </div>
 
       <aside class="hero-note">
@@ -121,6 +121,8 @@ const scrollEffects = setupScrollEffects();
 scrollEffects.setEnabled(effectsEnabled);
 const themeGlitch = setupThemeGlitch();
 themeGlitch.setEnabled(effectsEnabled);
+const heroGlitch = setupHeroGlitch(active => artwork.setThemeGlitch(active));
+heroGlitch.setEnabled(effectsEnabled);
 const cleanupPrint = setupFabricPrint();
 const cleanupFilm = setupFilm();
 const cleanupNavigation = setupChapterNavigation();
@@ -129,6 +131,7 @@ const cleanupCheckout = setupCheckout(open => {
   checkoutOpen = open;
   artwork.setEffects(effectsEnabled && !open);
   themeGlitch.setEnabled(effectsEnabled && !open);
+  heroGlitch.setEnabled(effectsEnabled && !open);
 });
 document.fonts.ready.then(() => { artwork.resize(); scrollEffects.refresh(); });
 let intro: gsap.core.Tween | null = null;
@@ -161,6 +164,7 @@ function setEffects(enabled: boolean) {
   artwork.setEffects(enabled && !checkoutOpen);
   scrollEffects.setEnabled(enabled);
   themeGlitch.setEnabled(enabled && !checkoutOpen);
+  heroGlitch.setEnabled(enabled && !checkoutOpen);
 }
 
 function onMotionPreference() {
@@ -177,6 +181,7 @@ if (import.meta.hot) {
     reducedMotion.removeEventListener('change', onMotionPreference);
     scrollEffects.destroy();
     themeGlitch.destroy();
+    heroGlitch.destroy();
     cleanupPrint();
     cleanupFilm();
     cleanupNavigation();
