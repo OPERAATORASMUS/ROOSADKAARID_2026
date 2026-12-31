@@ -1,7 +1,7 @@
 type Sponsor = {
   name: string;
   logo: string | null;
-  treatment?: 'tonal';
+  treatment?: 'tonal' | 'badge';
 };
 
 export const content = {
@@ -136,5 +136,8 @@ export const content = {
     { name: 'Kaubamaja', logo: './sponsors/kaubamaja.png' },
     { name: 'Flashbang studio', logo: './sponsors/flashbang-studio.png' },
     { name: 'Lilleideed', logo: './sponsors/lilleideed.svg' },
+    { name: 'RaM Meediaklubi', logo: './sponsors/ram-meediaklubi.png', treatment: 'badge' },
+    { name: 'Event Center', logo: './sponsors/event-center.png' },
+    { name: 'OMF', logo: './sponsors/omf.webp' },
   ] as readonly Sponsor[],
 } as const;

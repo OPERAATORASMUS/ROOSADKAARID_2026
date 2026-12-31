@@ -90,7 +90,7 @@ export function pageSections() {
       <div class="sponsor-wall">
         ${content.sponsors.map(sponsor => `
           <div class="sponsor">
-            ${sponsor.logo ? `<img class="${'treatment' in sponsor && sponsor.treatment === 'tonal' ? 'sponsor__tonal' : ''}" src="${sponsor.logo}" alt="${sponsor.name}" loading="lazy" decoding="async" />` : `<span class="sponsor__placeholder">${sponsor.name}<small>${sections.missingLogo}</small></span>`}
+            ${sponsor.logo ? `<img class="${sponsor.treatment ? `sponsor__${sponsor.treatment}` : ''}" src="${sponsor.logo}" alt="${sponsor.name}" loading="lazy" decoding="async" />` : `<span class="sponsor__placeholder">${sponsor.name}<small>${sections.missingLogo}</small></span>`}
           </div>
         `).join('')}
       </div>

@@ -116,6 +116,7 @@ html:has([data-effects='off']) { scroll-behavior: auto; }
 .sponsor { display: flex; min-width: 0; min-height: 108px; align-items: center; justify-content: center; padding: 12px; }
 .sponsor img { display: block; max-width: 100%; width: 165px; max-height: 74px; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.88; transition: transform 160ms, opacity 160ms; }
 .sponsor img.sponsor__tonal { filter: grayscale(1); opacity: 0.95; }
+.sponsor img.sponsor__badge { width: 74px; height: 74px; filter: grayscale(1); mix-blend-mode: screen; opacity: 0.95; }
 .sponsor:hover img { opacity: 1; transform: translateX(3px) skewX(-3deg); }
 [data-effects='off'] .sponsor:hover img { transform: none; }
 @media (prefers-reduced-motion: reduce) { .sponsor:hover img { transform: none; } }

@@ -62,6 +62,8 @@ Sponsorilogod pärinevad kasutaja PDF-i lehekülgedelt 17–22. Svensky jaoks on
 
 Päise R-i ja K vahel kasutatakse kasutaja originaallogo koopiat `source/public/brand-logo.png`. Sotsiaalmeedia kaubamärgiikoonid pärinevad Simple Iconsist, kirja- ja piletiikoonid Lucidest.
 
+RaM Meediaklubi logo pärineb kasutaja kohalikust originaalfailist `meediaklubi logo CLEAN.png`. Event Centeri logo on salvestatud [ametlikust PNG-originaalist](https://eventcenter.ee/wp-content/uploads/2024/04/EC_logo_sinine_RGB.png) ja OMF-i valge logo [OMF-i kodulehelt](https://www.omf.ee/). Kõik kolm asuvad kaustas `source/public/sponsors/`. Meediaklubi ringikujulist märki kuvatakse eraldi halltoonides käsitlusega, et tähed ja ring jääksid tumedal taustal loetavaks.
+
 `source/tasustavideo.mp4` on kasutaja olemasolev video; seda ei laadita avavaate juures ega käivitata automaatselt. Ditheritud poster on loodud sama video 40. sekundi kaadrist. Uuesti tegemiseks käivita arendusserveri kõrval `node scripts/prepare-film.mjs 40`, seejärel ehita leht uuesti. Esitamise ja pausi ajal on video puhas, ilma katvate efektideta.
 
 Fienta kasutab [ametlikku embed.js-liidestust](https://fienta.com/et/abi/korraldajale/lisa-ostuprotsess-oma-veebilehele). Piletiliikide ID-d on kontrollitud [ürituse lehelt](https://fienta.com/et/roosad-kaarid-2027). Kui skript on blokeeritud, töötab link edasi uuel vahelehel; iOS-i suunamise käitumise määrab Fienta enda liidestus.
