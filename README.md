@@ -58,7 +58,7 @@ Lehe kontrollid võrdlevad ka teemateksti originaaliga, avavad pileti kirjelduse
 
 ## Materjalid
 
-Sponsorilogod pärinevad kasutaja PDF-i lehekülgedelt 17–22. Svensky jaoks on kasutatud projektis olnud `SVENSKY_PROMO.png` faili, sest PDF-i selle pealkirja all oli teise kaubamärgi pilt. Boosti kasutaja saadetud variandiga kattuv läbipaistev logo on salvestatud [Boost Juice Eesti originaalfailist](https://www.boostjuicebars.ee/img/boost-juice-logo.png) faili `source/public/sponsors/boost-juice.png`; selle halltoonid säilitavad tähtede eristatavuse. Lilleideede logo PDF-is puudub: selle `logo` väärtus failis `source/src/content.ts` on `null` ja leht kuvab märgistatud kohatäite. Õige logo lisamisel pane fail kausta `source/public/sponsors/` ja määra konfiguratsioonis selle suhteline aadress.
+Sponsorilogod pärinevad kasutaja PDF-i lehekülgedelt 17–22. Svensky jaoks on kasutatud projektis olnud `SVENSKY_PROMO.png` faili, sest PDF-i selle pealkirja all oli teise kaubamärgi pilt. Boosti kasutaja saadetud variandiga kattuv läbipaistev logo on salvestatud [Boost Juice Eesti originaalfailist](https://www.boostjuicebars.ee/img/boost-juice-logo.png) faili `source/public/sponsors/boost-juice.png`; selle halltoonid säilitavad tähtede eristatavuse. Lilleideede logo on salvestatud [kasutaja antud SVG-originaalist](https://lilleideed.ee/wp-content/uploads/2022/06/lilleideed-logo-pink.svg) faili `source/public/sponsors/lilleideed.svg` ja kuvatakse teiste toetajatega samas ühevärvilises käsitluses.
 
 Päise R-i ja K vahel kasutatakse kasutaja originaallogo koopiat `source/public/brand-logo.png`. Sotsiaalmeedia kaubamärgiikoonid pärinevad Simple Iconsist, kirja- ja piletiikoonid Lucidest.
 

@@ -33,9 +33,9 @@ for (const viewport of [
       expect(layout.spill).toEqual([]);
     }
     const sponsors = page.locator('.sponsor img');
-    await expect(sponsors).toHaveCount(14);
+    await expect(sponsors).toHaveCount(15);
     expect(await sponsors.evaluateAll(images => images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
-    await expect(page.locator('.sponsor__placeholder')).toHaveCount(1);
+    await expect(page.locator('.sponsor__placeholder')).toHaveCount(0);
     expect(errors).toEqual([]);
     await page.screenshot({ path: `.qa/site-${viewport.name}.png`, fullPage: true });
   });

@@ -1,3 +1,9 @@
+type Sponsor = {
+  name: string;
+  logo: string | null;
+  treatment?: 'tonal';
+};
+
 export const content = {
   brand: {
     logo: './brand-logo.png',
@@ -129,6 +135,6 @@ export const content = {
     { name: 'Svensky', logo: './sponsors/svensky.png' },
     { name: 'Kaubamaja', logo: './sponsors/kaubamaja.png' },
     { name: 'Flashbang studio', logo: './sponsors/flashbang-studio.png' },
-    { name: 'Lilleideed', logo: null },
-  ],
+    { name: 'Lilleideed', logo: './sponsors/lilleideed.svg' },
+  ] as readonly Sponsor[],
 } as const;
